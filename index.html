@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>111XDelivery</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wbyol9c9my");
+</script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-top">
+        <a href="#" id="logo-link">
+          <img src="./assets/logo.png" alt="" class="header-logo" style="width: auto; height: 56px;" />
+        </a>
+        <h1>111XDelivery</h1>
+      </div>
+      <div class="steps" aria-label="Progreso">
+        <span class="step active" data-step-indicator="1">
+          <svg class="step-ico" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          Elegir local
+        </span>
+        <span class="step" data-step-indicator="2">
+          <svg class="step-ico" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+          </svg>
+          Menú
+        </span>
+        <span class="step" data-step-indicator="3">
+          <svg class="step-ico" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+          Carrito
+        </span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="step-restaurante" class="panel active">
+        <h2 class="section-title">¿Qué se te antoja hoy?</h2>
+        <p class="section-subtitle">Selecciona tu restaurante favorito</p>
+        <div class="filtros">
+          <button type="button" class="filter-chip active" data-cat="todas">Todos</button>
+          <button type="button" class="filter-chip" data-cat="pizza">Pizza</button>
+          <button type="button" class="filter-chip" data-cat="asiatica">Asiática</button>
+          <button type="button" class="filter-chip" data-cat="hamburguesas">Hamburguesas</button>
+        </div>
+        <ul id="lista-restaurantes" class="lista-cards"></ul>
+      </section>
+
+      <section id="step-productos" class="panel" hidden>
+        <button type="button" class="link-back" id="btn-volver-rest">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+          Cambiar local
+        </button>
+        <div class="menu-header">
+          <div class="menu-title-section">
+            <h2 class="section-title" id="titulo-restaurante">Menú</h2>
+            <p class="section-subtitle">Elige tus favoritos</p>
+          </div>
+          <button type="button" class="link-cart-header" id="btn-ver-carrito-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+            <span id="carrito-count-header">0</span>
+          </button>
+        </div>
+        <ul id="lista-platos" class="lista-platos"></ul>
+      </section>
+
+      <section id="step-resumen" class="panel" hidden>
+        <button type="button" class="link-back" id="btn-volver-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+          Volver al menú
+        </button>
+        <h2 class="section-title">Tu pedido</h2>
+        <p class="section-subtitle" id="resumen-restaurante">Resumen de tu selección</p>
+        <ul id="lista-resumen" class="lista-resumen"></ul>
+        <p id="resumen-vacio" class="muted">Tu carrito está vacío</p>
+        <div class="total-section" id="total-section">
+          <div class="total-line">
+            <span class="total-label">Total del pedido</span>
+            <span class="total-amount" id="total-delivery">0,00 €</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-ghost-mini" id="btn-seguir-comprando">
+            ← Seguir pidiendo
+          </button>
+          <button type="button" id="btn-comprar" class="btn-primary btn-confirm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+            </svg>
+            Confirmar pedido
+          </button>
+        </div>
+      </section>
+
+      <section id="step-confirmacion" class="panel panel-center" hidden>
+        <div class="confirmation-icon">
+          <svg viewBox="0 0 24 24" fill="#4CAF50">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <h2 class="success-title">¡Pedido confirmado!</h2>
+        <p class="success-msg" id="msg-confirm">En breve recibirás el tiempo estimado de entrega.</p>
+        <button type="button" class="btn-primary" id="btn-nuevo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+          </svg>
+          Hacer nuevo pedido
+        </button>
+      </section>
+    </main>
+
+    <div class="cart-toast" id="cart-toast">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+      </svg>
+      <span>¡Agregado!</span>
+    </div>
+
+    <div class="floating-cart" id="floating-cart" hidden>
+      <button type="button" class="floating-cart-btn empty" id="btn-carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+        <span id="carrito-count" class="cart-count-badge">0</span>
+        <span id="carrito-text">Ver carrito</span>
+        <span class="cart-total-preview" id="carrito-total">0,00 €</span>
+      </button>
+    </div>
+
+    <footer class="footer">
+      <small>111XDelivery — Entrega estimada: 25-35 min</small>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
